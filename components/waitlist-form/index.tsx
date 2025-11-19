@@ -1,8 +1,14 @@
 "use client"
 import clsx from "clsx"
 import type React from "react"
+import { useState, useRef, useEffect } from "react"
+import { InvestmentModal } from "../investment-modal"
 
-import { useRef, useState, useEffect } from "react"
+const Loading = () => (
+  <div className="flex items-center gap-2">
+    <div className="w-4 h-4 rounded-full border border-[currentColor] !border-t-[transparent] animate-spin" />
+  </div>
+)
 
 type InputForm = {
   formAction?: (data: FormData) => Promise<{ success: true } | { success: false; error: string }>
@@ -29,7 +35,8 @@ export function InputForm({ formAction, buttonCopy }: InputForm) {
   const [error, setError] = useState<string>()
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")
-  const [userType, setUserType] = useState<UserType>("")
+  const [organization, setOrganization] = useState("")
+  const [showInvestmentModal, setShowInvestmentModal] = useState(false)
   const errorTimeout = useRef<NodeJS.Timeout | null>(null)
 
   // Auto-reset success state back to idle after 2 seconds
@@ -52,48 +59,25 @@ export function InputForm({ formAction, buttonCopy }: InputForm) {
       setError(undefined)
       setState(STATES.idle)
     }
-    if (formAction && typeof formAction === "function") {
-      try {
-        setState(STATES.loading)
-        const data = await formAction(new FormData(formEl))
 
-        if (data.success) {
-          setState(STATES.success)
+    // Show investment modal instead of sending to API
+    setShowInvestmentModal(true)
+  }
 
-          formEl.reset()
-          setEmail("")
-          setPhone("")
-          setUserType("")
-        } else {
-          setState(STATES.error)
-          setError(data.error)
-          errorTimeout.current = setTimeout(() => {
-            setError(undefined)
-            setState(STATES.idle)
-          }, 3000)
-        }
-      } catch (error) {
-        setState(STATES.error)
-        setError("There was an error while submitting the form")
-        console.error(error)
-        errorTimeout.current = setTimeout(() => {
-          setError(undefined)
-          setState(STATES.idle)
-        }, 3000)
-      }
-    }
+  const handlePaymentComplete = () => {
+    setState(STATES.success)
+    // Reset form after successful payment
+    setEmail("")
+    setPhone("")
+    setOrganization("")
   }
   const isSubmitted = state === "success"
   const inputDisabled = state === "loading"
 
-  const userTypeOptions = [
-    { value: "job-seeker" as const, label: "Job Seeker", icon: "💼" },
-    { value: "hr-expert" as const, label: "HR Expert/Pro", icon: "👨‍💼" },
-    { value: "recruiter" as const, label: "Recruiter", icon: "🎯" },
-  ]
 
   return (
-    <form className="flex flex-col gap-3 sm:gap-4 w-full relative" onSubmit={handleSubmit}>
+    <>
+      <form className="flex flex-col gap-3 sm:gap-4 w-full relative" onSubmit={handleSubmit}>
       {/* Email Input */}
       <div className="flex items-center justify-between gap-2 relative">
         <input
@@ -133,42 +117,28 @@ export function InputForm({ formAction, buttonCopy }: InputForm) {
         />
       </div>
 
-      {/* User Type Selection */}
-      <div className="flex flex-col gap-2">
-        <p className="text-sm text-gray-11 font-medium">I am a:</p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          {userTypeOptions.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => setUserType(option.value)}
-              disabled={inputDisabled}
-              className={clsx(
-                "flex items-center justify-center gap-1 px-2 py-2 rounded-xl border transition-all duration-200 text-xs sm:text-sm font-medium",
-                "hover:shadow-md hover:scale-[1.01] active:scale-[0.99]",
-                userType === option.value
-                  ? "border-gray-12 bg-gray-12 text-gray-1 shadow-md"
-                  : "border-gray-11/20 bg-gray-11/5 text-gray-12 hover:border-gray-11/40 hover:bg-gray-11/10",
-                inputDisabled && "opacity-50 cursor-not-allowed hover:scale-100"
-              )}
-            >
-              <span className="text-base sm:text-lg">{option.icon}</span>
-              <span className="whitespace-nowrap overflow-hidden text-ellipsis">{option.label}</span>
-            </button>
-          ))}
-        </div>
+      {/* Organization Input */}
+      <div className="flex items-center justify-between gap-2 relative">
         <input
-          type="hidden"
-          name="userType"
-          value={userType}
-          required
+          name="organization"
+          type="text"
+          placeholder="Enter Your Organisation"
+          value={organization}
+          className={clsx(
+            "flex-1 text-xs sm:text-sm pl-3 sm:pl-4 pr-3 sm:pr-4 py-2 h-10 sm:h-11 bg-gray-11/5 cursor-text rounded-full text-gray-12 placeholder:text-gray-9 border border-gray-11/10",
+          )}
+          disabled={inputDisabled}
+          onChange={(e) => setOrganization(e.target.value)}
+          autoComplete="organization"
+          data-1p-ignore
+          data-lpignore
         />
       </div>
 
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={inputDisabled || !userType}
+        disabled={inputDisabled || !email || !phone || !organization}
         className={clsx(
           "w-full h-10 sm:h-12 px-4 sm:px-6 bg-gray-12 text-gray-1 text-xs sm:text-sm rounded-full font-medium flex gap-2 items-center justify-center transition-all duration-200",
           "hover:shadow-md hover:scale-[1.01] active:scale-[0.98]",
@@ -193,11 +163,13 @@ export function InputForm({ formAction, buttonCopy }: InputForm) {
       <div className="w-full h-2" />
       {error && <p className="absolute text-xs text-[#ff0000] top-full -translate-y-1/2 px-2">{error}</p>}
     </form>
+
+    {/* Investment Modal */}
+      <InvestmentModal
+        isOpen={showInvestmentModal}
+        onClose={() => setShowInvestmentModal(false)}
+        onPaymentComplete={handlePaymentComplete}
+      />
+    </>
   )
 }
-
-const Loading = () => (
-  <div className="flex items-center gap-2">
-    <div className="w-4 h-4 rounded-full border border-[currentColor] !border-t-[transparent] animate-spin" />
-  </div>
-)

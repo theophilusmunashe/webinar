@@ -23,24 +23,18 @@ const createEmailTransport = () => {
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, phone, userType } = await request.json();
+    const { email, phone, organization } = await request.json();
 
     // Validate required fields
-    if (!email || !userType) {
+    if (!email || !phone || !organization) {
       return NextResponse.json(
-        { success: false, error: 'Email and user type are required' },
+        { success: false, error: 'Email, phone, and organization are required' },
         { status: 400 }
       );
     }
 
     // Create transporter
     const transporter = createEmailTransport();
-
-    // Format user type for display
-    let formattedUserType = userType;
-    if (userType === 'job-seeker') formattedUserType = 'Job Seeker';
-    if (userType === 'hr-expert') formattedUserType = 'HR Expert/Pro';
-    if (userType === 'recruiter') formattedUserType = 'Recruiter';
 
     // Email content
     const mailOptions = {
@@ -58,7 +52,7 @@ export async function POST(request: NextRequest) {
               <h2 style="color: #333; margin-top: 0;">Contact Information</h2>
               <p style="margin: 10px 0;"><strong>📧 Email:</strong> ${email}</p>
               ${phone ? `<p style="margin: 10px 0;"><strong>📱 Phone:</strong> ${phone}</p>` : ''}
-              <p style="margin: 10px 0;"><strong>👤 User Type:</strong> ${formattedUserType}</p>
+              <p style="margin: 10px 0;"><strong>🏢 Organization:</strong> ${organization}</p>
             </div>
             
             <div style="background-color: #e8f5e8; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745;">
@@ -81,7 +75,7 @@ export async function POST(request: NextRequest) {
         Contact Information:
         Email: ${email}
         ${phone ? `Phone: ${phone}` : ''}
-        User Type: ${formattedUserType}
+        Organization: ${organization}
         
         Signup Date: ${new Date().toLocaleString()}
         

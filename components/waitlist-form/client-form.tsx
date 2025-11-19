@@ -12,11 +12,11 @@ type ClientFormProps = {
 };
 
 export function ClientWaitlistForm({ buttonCopy }: ClientFormProps) {
-  const handleFormSubmit = async (formData: FormData) => {
+  const handleFormSubmit = async (formData: FormData): Promise<{ success: true } | { success: false; error: string }> => {
     try {
       const email = formData.get("email")?.toString();
       const phone = formData.get("phone")?.toString();
-      const userType = formData.get("userType")?.toString();
+      const organization = formData.get("organization")?.toString();
       
       // Validate email
       if (!email || !email.includes("@")) {
@@ -34,11 +34,11 @@ export function ClientWaitlistForm({ buttonCopy }: ClientFormProps) {
         };
       }
       
-      // Validate user type
-      if (!userType || !["job-seeker", "hr-expert", "recruiter"].includes(userType)) {
+      // Validate organization
+      if (!organization || organization.trim().length < 2) {
         return {
           success: false,
-          error: "Please select your role",
+          error: "Please enter your organization name",
         };
       }
       
@@ -48,7 +48,7 @@ export function ClientWaitlistForm({ buttonCopy }: ClientFormProps) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, phone, userType }),
+        body: JSON.stringify({ email, phone, organization }),
       });
       
       const result = await response.json();

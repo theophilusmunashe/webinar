@@ -6,7 +6,7 @@ import { Logo } from "../logo";
 
 // Static footer configuration - EDIT THESE VALUES
 const footerConfig = {
-  copyright: "© 2024 Recruitment Realities. All rights reserved.",
+  copyright: "© 2025 ReImagine Work Webinar Series. All rights reserved.",
   showLogo: true, // Set to false if you don't want to show the logo
 };
 

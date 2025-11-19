@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 
 // Static settings configuration - EDIT THESE VALUES
 const appSettings = {
-  defaultTheme: "system" as const,
+  defaultTheme: "dark" as const,
   forcedTheme: null,
 };
 
@@ -59,8 +59,8 @@ export default function RootLayout({
             {/* Footer */}
             <footer className="px-5 py-6 mt-auto">
               <div className="text-center text-sm font-bold text-black dark:text-white border-t border-slate-6 pt-4">
-                <p>Recruitment Realities</p>
-                <p className="mt-1">Powered By WeNext Africa Pvt Ltd</p>
+                <p>ReImagine Work Webinar Series</p>
+                <p className="mt-1">Powered By WeNext Africa & Talent Exchange Group</p>
               </div>
             </footer>
           </div>

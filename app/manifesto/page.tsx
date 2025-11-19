@@ -12,40 +12,41 @@ const font = Alex_Brush({
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Manifesto | Recruitment Realities",
-  description: "Our mission and vision for the future of recruiting",
+  title: "Manifesto | ReImagine Work In Africa Webinar Series",
+  description: "Our mission and vision for the future of work in Africa",
   openGraph: {
     type: "website",
-    title: "Manifesto | Recruitment Realities",
-    description: "Our mission and vision for the future of recruiting",
+    title: "Manifesto | ReImagine Work In Africa Webinar Series",
+    description: "Our mission and vision for the future of work in Africa",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manifesto | Recruitment Realities",
-    description: "Our mission and vision for the future of recruiting",
+    title: "Manifesto | ReImagine Work In Africa Webinar Series",
+    description: "Our mission and vision for the future of work in Africa",
   },
 };
 
 // Static manifesto content - EDIT THESE VALUES
 const manifestoContent = {
+  title: "Africa's Moment Is Now",
   body: [
-    "**The recruiting field is broken**. Or **Is It**. For too long, candidates have felt they are treated as **commodities**. Reduced to **statistics**. Known and referred to by \"keywords on their resume\". Worst of all **filtered by algorithms** that miss the **human story** behind every applicant and every position.",
-    "We at **WeNext Africa** strongly believe that every person deserves to be seen, heard, and valued for their **unique talents, skills, attributes diversity and aspirations**. Recruiting should therefore, be about **connection of and not just collection of data points**.",
-    "At WeNext Africa, we are building a **solution that puts humanity back into hiring**. We're creating **tools and a platform** that help recruiters **see beyond the resume**, and **understand the person behind the application**, and **make meaningful connections that benefit both candidates and companies**.",
-    "The solution comes as **a tool for candidates** to **upskill**, increase their **employability level** and help them become **industry-ready**. This is more than a **mere job board,** it leverages on AI to rank candidates and match them to potential employers and vice versa.",
-    "This **revolution and innovation** is not just about **finding jobs or filling positions**. It's about **building careers, fostering growth, and creating opportunities that transform lives**.",
-    "WeNext Africa brings you **Recruitment Realities**.",
-    "Join us in **reimagining what recruiting can be through conversations**.",
-    "These are **candid dialogue episodes**, which **highlight issues and challenges,** as well as **create a robust platform to collectively co-create sustainable solutions**.",
-    "Thus is an **open invitation** to all **right minded and progressive job seekers, talent experts and employers** to **come forward and we build a future** where every **genuine talent finds their place**, and every **employer finds the right talent mix** who will drive their success.",
-    "**The next best thing in Talent Processing**",
+    "Africa's workforce is the youngest, fastest-growing on the planet. The potential is seismic. But is your organization ready to harness it?",
+    "",
+    "**The old rules of work are obsolete.**",
+    "Move beyond theory and into action. **Join a transformative 4-part webinar series where top HR-Tech founders, CHROs, and OD experts reveal how to:**",
+    "",
+    "1. Leverage AI & Data to attract, retain, and predict top talent",
+    "2. Build Agile Organizations that thrive in hybrid and remote models",
+    "3. Launch a Skills Revolution to future-proof your workforce",
+    "4. Foster Inclusive Cultures that drive innovation and resilience",
+    "",
+    "This isn't a generic global talk. This is a deep-dive into the unique opportunities and challenges of the African market.",
+    "",
+    "Are you ready to lead the change?"
   ],
   author: {
-    signatureName: "Geoffrey Kambare",
-    
-    name: "Geoffrey Nhamo Kambare",
-    
-    role: "CEO-WeNext Africa",
+    name: "Theophilus Munashe Maposa (WeNext Africa Co-Founder) & Paul Nyausaru (Executive President - TEG)",
+    role: "",
   },
 };
 
@@ -71,6 +72,7 @@ export default function Manifesto() {
           ))}
         </div>
         <div className="flex flex-col gap-4">
+          <div className="border-t border-slate-6 pt-4"></div>
           <div className="flex flex-col gap-3 items-start">
             <p
               className={clsx(
@@ -78,13 +80,18 @@ export default function Manifesto() {
                 font.className
               )}
             >
-              {manifestoContent.author.signatureName}
-            </p>
+                          </p>
             <p className="text-slate-11 text-sm font-medium">
-              {manifestoContent.author.name}
+              Theophilus Munashe Maposa
             </p>
             <p className="text-slate-10 text-xs">
-              {manifestoContent.author.role}
+              WeNext Africa Co-Founder
+            </p>
+            <p className="text-slate-11 text-sm font-medium mt-2">
+              Paul Nyausaru
+            </p>
+            <p className="text-slate-10 text-xs">
+              Executive President - TEG
             </p>
           </div>
         </div>

@@ -13,9 +13,12 @@ interface LogoProps {
 const logoConfig = {
   light: "/assets/logo-light.svg", // Logo for light mode (dark logo on light background)
   dark: "/assets/logo-dark.svg",   // Logo for dark mode (light logo on dark background)
+  light2: "/assets/logo2-lightmode.svg", // Second logo for light mode
+  dark2: "/assets/logo2-darkmode.svg",   // Second logo for dark mode
   alt: "Recruit Realities Logo",
-  defaultWidth: 480,
-  defaultHeight: 240,
+  alt2: "Partner Logo",
+  defaultWidth: 200,  // Reduced from 480
+  defaultHeight: 100, // Reduced from 240
 };
 
 export function Logo({ 
@@ -42,14 +45,25 @@ export function Logo({
     );
   }
 
-  // Determine which logo to show based on theme
+  // Determine which logos to show based on theme
   const logoSrc = resolvedTheme === 'dark' ? logoConfig.dark : logoConfig.light;
+  const logo2Src = resolvedTheme === 'dark' ? logoConfig.dark2 : logoConfig.light2;
 
   return (
     <div className={`flex justify-center items-center ${className}`}>
       <Image
         src={logoSrc}
         alt={logoConfig.alt}
+        width={width}
+        height={height}
+        priority={priority}
+        className="w-auto h-auto object-contain"
+        style={{ maxWidth: width, maxHeight: height }}
+      />
+      <div className="w-px h-8 bg-slate-6 mx-2"></div>
+      <Image
+        src={logo2Src}
+        alt={logoConfig.alt2}
         width={width}
         height={height}
         priority={priority}
